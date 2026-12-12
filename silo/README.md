@@ -1,163 +1,214 @@
-# Silo Helm Chart
+# silo
 
-This chart installs Silo, an independently maintained, S3-compatible object
-storage server, on Kubernetes. It supports standalone and distributed modes.
-The chart and server are licensed under AGPL-3.0-or-later.
+![Version: 7.1.0](https://img.shields.io/badge/Version-7.1.0-informational?style=flat-square) ![AppVersion: RELEASE.2026-11-12T00-00-00Z](https://img.shields.io/badge/AppVersion-RELEASE.2026--11--12T00--00--00Z-informational?style=flat-square)
 
-## Prerequisites
+S3-Interface Libre Object Storage
 
-- Kubernetes 1.19 or later
-- Helm 3 or 4
-- A PersistentVolume provisioner unless `persistence.enabled=false`
+**Homepage:** <https://silo.pgsty.com/>
 
-## Install
+## Maintainers
 
-From GHCR:
+| Name | Email | Url |
+| ---- | ------ | --- |
+| Pigsty |  | <https://pigsty.io> |
 
-```bash
-helm install silo oci://ghcr.io/pgsty/charts/silo \
-  --namespace silo --create-namespace \
-  --set rootUser=silo-admin \
-  --set rootPassword='replace-with-a-long-random-secret'
-```
+## Source Code
 
-For a disposable standalone installation:
+* <https://github.com/pgsty/silo>
 
-```bash
-helm install silo oci://ghcr.io/pgsty/charts/silo \
-  --namespace silo --create-namespace \
-  --set mode=standalone \
-  --set replicas=1 \
-  --set persistence.enabled=false \
-  --set resources.requests.memory=512Mi \
-  --set rootUser=silo-admin \
-  --set rootPassword='replace-with-a-long-random-secret'
-```
+## Values
 
-The default server image is `docker.io/pgsty/silo` (which contains the `silo`
-server, `mcli`, and an `mc` client compatibility symlink, without a `minio`
-server binary). Post-install resource jobs use `mcImage` (`docker.io/pgsty/mc`)
-by default.
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| additionalAnnotations | object | `{}` |  |
+| additionalLabels | object | `{}` |  |
+| affinity | object | `{}` |  |
+| bucketRoot | string | `""` |  |
+| buckets | list | `[]` |  |
+| certsPath | string | `"/etc/silo/certs/"` |  |
+| clusterDomain | string | `"cluster.local"` |  |
+| commonLabels | object | `{}` |  |
+| configPathmc | string | `"/etc/silo/mc/"` |  |
+| consoleIngress.annotations | object | `{}` |  |
+| consoleIngress.enabled | bool | `false` |  |
+| consoleIngress.hosts[0] | string | `"console.silo-example.local"` |  |
+| consoleIngress.ingressClassName | string | `nil` |  |
+| consoleIngress.labels | object | `{}` |  |
+| consoleIngress.path | string | `"/"` |  |
+| consoleIngress.tls | list | `[]` |  |
+| consoleService.annotations | object | `{}` |  |
+| consoleService.clusterIP | string | `nil` |  |
+| consoleService.externalIPs | list | `[]` |  |
+| consoleService.externalTrafficPolicy | string | `"Cluster"` |  |
+| consoleService.loadBalancerIP | string | `nil` |  |
+| consoleService.loadBalancerSourceRanges | list | `[]` |  |
+| consoleService.nodePort | int | `32001` |  |
+| consoleService.port | string | `"9001"` |  |
+| consoleService.type | string | `"ClusterIP"` |  |
+| containerSecurityContext.readOnlyRootFilesystem | bool | `false` |  |
+| customCommandJob.containerSecurityContext | object | `{}` |  |
+| customCommandJob.exitCommand | string | `""` |  |
+| customCommandJob.extraVolumeMounts | list | `[]` |  |
+| customCommandJob.extraVolumes | list | `[]` |  |
+| customCommandJob.resources.requests.memory | string | `"128Mi"` |  |
+| customCommandJob.securityContext.enabled | bool | `false` |  |
+| customCommandJob.securityContext.runAsGroup | int | `1000` |  |
+| customCommandJob.securityContext.runAsUser | int | `1000` |  |
+| customCommands | string | `nil` |  |
+| deploymentUpdate.maxSurge | string | `"100%"` |  |
+| deploymentUpdate.maxUnavailable | int | `0` |  |
+| deploymentUpdate.type | string | `"RollingUpdate"` |  |
+| drivesPerNode | int | `1` |  |
+| environment | string | `nil` |  |
+| etcd.clientCert | string | `""` |  |
+| etcd.clientCertKey | string | `""` |  |
+| etcd.corednsPathPrefix | string | `""` |  |
+| etcd.endpoints | list | `[]` |  |
+| etcd.pathPrefix | string | `""` |  |
+| existingSecret | string | `""` |  |
+| extraArgs | list | `[]` |  |
+| extraContainers | list | `[]` |  |
+| extraSecret | string | `nil` |  |
+| extraVolumeMounts | list | `[]` |  |
+| extraVolumes | list | `[]` |  |
+| fullnameOverride | string | `""` |  |
+| ignoreChartChecksums | bool | `false` |  |
+| image.pullPolicy | string | `"IfNotPresent"` |  |
+| image.repository | string | `"pgsty/silo"` |  |
+| image.tag | string | `"RELEASE.2026-11-12T00-00-00Z"` |  |
+| imagePullSecrets | list | `[]` |  |
+| ingress.annotations | object | `{}` |  |
+| ingress.enabled | bool | `false` |  |
+| ingress.hosts[0] | string | `"silo-example.local"` |  |
+| ingress.ingressClassName | string | `nil` |  |
+| ingress.labels | object | `{}` |  |
+| ingress.path | string | `"/"` |  |
+| ingress.tls | list | `[]` |  |
+| makeBucketJob.containerSecurityContext | object | `{}` |  |
+| makeBucketJob.exitCommand | string | `""` |  |
+| makeBucketJob.resources.requests.memory | string | `"128Mi"` |  |
+| makeBucketJob.securityContext.enabled | bool | `false` |  |
+| makeBucketJob.securityContext.runAsGroup | int | `1000` |  |
+| makeBucketJob.securityContext.runAsUser | int | `1000` |  |
+| makePolicyJob.containerSecurityContext | object | `{}` |  |
+| makePolicyJob.exitCommand | string | `""` |  |
+| makePolicyJob.resources.requests.memory | string | `"128Mi"` |  |
+| makePolicyJob.securityContext.enabled | bool | `false` |  |
+| makePolicyJob.securityContext.runAsGroup | int | `1000` |  |
+| makePolicyJob.securityContext.runAsUser | int | `1000` |  |
+| makeServiceAccountJob.containerSecurityContext | object | `{}` |  |
+| makeServiceAccountJob.exitCommand | string | `""` |  |
+| makeServiceAccountJob.resources.requests.memory | string | `"128Mi"` |  |
+| makeServiceAccountJob.securityContext.enabled | bool | `false` |  |
+| makeServiceAccountJob.securityContext.runAsGroup | int | `1000` |  |
+| makeServiceAccountJob.securityContext.runAsUser | int | `1000` |  |
+| makeUserJob.containerSecurityContext | object | `{}` |  |
+| makeUserJob.exitCommand | string | `""` |  |
+| makeUserJob.resources.requests.memory | string | `"128Mi"` |  |
+| makeUserJob.securityContext.enabled | bool | `false` |  |
+| makeUserJob.securityContext.runAsGroup | int | `1000` |  |
+| makeUserJob.securityContext.runAsUser | int | `1000` |  |
+| mcImage.pullPolicy | string | `"IfNotPresent"` |  |
+| mcImage.repository | string | `"pgsty/mc"` |  |
+| mcImage.tag | string | `"RELEASE.2026-11-12T00-00-00Z"` |  |
+| metrics.serviceMonitor.additionalLabels | object | `{}` |  |
+| metrics.serviceMonitor.annotations | object | `{}` |  |
+| metrics.serviceMonitor.enabled | bool | `false` |  |
+| metrics.serviceMonitor.includeNode | bool | `false` |  |
+| metrics.serviceMonitor.interval | string | `nil` |  |
+| metrics.serviceMonitor.namespace | string | `nil` |  |
+| metrics.serviceMonitor.probeRelabelingConfigs | list | `[]` |  |
+| metrics.serviceMonitor.public | bool | `true` |  |
+| metrics.serviceMonitor.relabelConfigs | object | `{}` |  |
+| metrics.serviceMonitor.relabelConfigsCluster | object | `{}` |  |
+| metrics.serviceMonitor.scrapeTimeout | string | `nil` |  |
+| metrics.serviceMonitor.targetLabels | list | `[]` |  |
+| minioAPIPort | string | `"9000"` |  |
+| minioConsolePort | string | `"9001"` |  |
+| mode | string | `"distributed"` |  |
+| mountPath | string | `"/export"` |  |
+| nameOverride | string | `""` |  |
+| networkPolicy.allowExternal | bool | `true` |  |
+| networkPolicy.allowFrom | list | `[]` |  |
+| networkPolicy.egress.enabled | bool | `false` |  |
+| networkPolicy.egress.ports | list | `[]` |  |
+| networkPolicy.egress.to | list | `[]` |  |
+| networkPolicy.egressEntities[0] | string | `"kube-apiserver"` |  |
+| networkPolicy.enabled | bool | `false` |  |
+| networkPolicy.flavor | string | `"kubernetes"` |  |
+| nodeSelector | object | `{}` |  |
+| oidc.claimName | string | `"policy"` |  |
+| oidc.claimPrefix | string | `""` |  |
+| oidc.clientId | string | `"silo"` |  |
+| oidc.clientSecret | string | `""` |  |
+| oidc.comment | string | `""` |  |
+| oidc.configUrl | string | `"https://identity-provider-url/.well-known/openid-configuration"` |  |
+| oidc.displayName | string | `""` |  |
+| oidc.enabled | bool | `false` |  |
+| oidc.existingClientIdKey | string | `""` |  |
+| oidc.existingClientSecretKey | string | `""` |  |
+| oidc.existingClientSecretName | string | `""` |  |
+| oidc.existingConfigMapName | string | `""` |  |
+| oidc.existingConfigUrlKey | string | `""` |  |
+| oidc.redirectUri | string | `"https://console-endpoint-url/oauth_callback"` |  |
+| oidc.redirectUrl | string | `"https://console-endpoint-url"` |  |
+| oidc.scopes | string | `"openid,profile,email"` |  |
+| persistence.accessMode | string | `"ReadWriteOnce"` |  |
+| persistence.annotations | object | `{}` |  |
+| persistence.enabled | bool | `true` |  |
+| persistence.existingClaim | string | `""` |  |
+| persistence.size | string | `"500Gi"` |  |
+| persistence.storageClass | string | `""` |  |
+| persistence.subPath | string | `""` |  |
+| persistence.volumeName | string | `""` |  |
+| podAnnotations | object | `{}` |  |
+| podDisruptionBudget.enabled | bool | `false` |  |
+| podDisruptionBudget.maxUnavailable | int | `1` |  |
+| podLabels | object | `{}` |  |
+| policies | list | `[]` |  |
+| pools | int | `1` |  |
+| postJob.affinity | object | `{}` |  |
+| postJob.annotations | object | `{}` |  |
+| postJob.containerSecurityContext | object | `{}` |  |
+| postJob.nodeSelector | object | `{}` |  |
+| postJob.podAnnotations | object | `{}` |  |
+| postJob.securityContext.enabled | bool | `false` |  |
+| postJob.securityContext.fsGroup | int | `1000` |  |
+| postJob.securityContext.runAsGroup | int | `1000` |  |
+| postJob.securityContext.runAsUser | int | `1000` |  |
+| postJob.tolerations | list | `[]` |  |
+| priorityClassName | string | `""` |  |
+| replicas | int | `16` |  |
+| resources.requests.memory | string | `"16Gi"` |  |
+| rootPassword | string | `""` |  |
+| rootUser | string | `""` |  |
+| runtimeClassName | string | `""` |  |
+| securityContext.enabled | bool | `true` |  |
+| securityContext.fsGroup | int | `1000` |  |
+| securityContext.fsGroupChangePolicy | string | `"OnRootMismatch"` |  |
+| securityContext.runAsGroup | int | `1000` |  |
+| securityContext.runAsUser | int | `1000` |  |
+| service.annotations | object | `{}` |  |
+| service.clusterIP | string | `nil` |  |
+| service.externalIPs | list | `[]` |  |
+| service.externalTrafficPolicy | string | `"Cluster"` |  |
+| service.loadBalancerIP | string | `nil` |  |
+| service.loadBalancerSourceRanges | list | `[]` |  |
+| service.nodePort | int | `32000` |  |
+| service.port | string | `"9000"` |  |
+| service.type | string | `"ClusterIP"` |  |
+| serviceAccount.create | bool | `true` |  |
+| serviceAccount.name | string | `"silo-sa"` |  |
+| statefulSetUpdate.updateStrategy | string | `"RollingUpdate"` |  |
+| svcaccts | list | `[]` |  |
+| tls.certSecret | string | `""` |  |
+| tls.enabled | bool | `false` |  |
+| tls.privateKey | string | `"private.key"` |  |
+| tls.publicCrt | string | `"public.crt"` |  |
+| tolerations | list | `[]` |  |
+| topologySpreadConstraints | list | `[]` |  |
+| trustedCertsSecret | string | `""` |  |
+| users | list | `[]` |  |
 
-## Compatibility contract
-
-The product and delivery names are Silo, while established interfaces remain
-compatible:
-
-- `MINIO_*` environment variables and existing values keys are unchanged.
-- `/minio/*` API and metrics routes are unchanged.
-- `minio_*` Prometheus metrics and `x-minio-*` protocol headers are unchanged.
-- Existing storage, including `.minio.sys`, is used without conversion.
-- `nameOverride`, `fullnameOverride`, and `serviceAccount.name` can pin existing
-  Kubernetes resource identities during an upgrade.
-
-New installations default to Silo resource names and the `silo-sa` service
-account.
-
-## Upgrade an existing release
-
-Do not upgrade an existing release without first pinning its current resource
-names. Export the complete values and render the candidate chart offline:
-
-```bash
-helm get values my-release -n my-namespace -a > values.before-silo.yaml
-SILO_TAG='<published-silo-release-tag>'
-MCLI_TAG='<published-mcli-release-tag>'
-
-helm template my-release oci://ghcr.io/pgsty/charts/silo \
-  -n my-namespace \
-  -f values.before-silo.yaml \
-  --set nameOverride=minio \
-  --set fullnameOverride=my-existing-fullname \
-  --set serviceAccount.name=minio-sa \
-  --set image.repository=pgsty/silo \
-  --set mcImage.repository=pgsty/mc \
-  --set-string image.tag="${SILO_TAG}" \
-  --set-string mcImage.tag="${MCLI_TAG}" \
-  > rendered.silo.yaml
-```
-
-Compare the old and new manifests. Stop if the candidate changes immutable
-selectors, StatefulSet or Service identity, PVC names, Secrets, or storage
-mounts. After review, upgrade the chart and image together:
-
-```bash
-SILO_TAG='<published-silo-release-tag>'
-MCLI_TAG='<published-mcli-release-tag>'
-helm upgrade my-release oci://ghcr.io/pgsty/charts/silo \
-  -n my-namespace \
-  -f values.before-silo.yaml \
-  --set nameOverride=minio \
-  --set fullnameOverride=my-existing-fullname \
-  --set serviceAccount.name=minio-sa \
-  --set image.repository=pgsty/silo \
-  --set mcImage.repository=pgsty/mc \
-  --set-string image.tag="${SILO_TAG}" \
-  --set-string mcImage.tag="${MCLI_TAG}"
-```
-
-Rollback is chart-level: use `helm rollback`, not an image-only downgrade. The
-new chart invokes `silo server`; an old image does not provide that executable.
-The new image accepts a legacy first argv token of `minio` only to support old
-chart commands during the forward migration.
-
-When upgrading an existing Silo release to `RELEASE.2026-11-12T00-00-00Z` (chart
-`7.0.5`):
-
-- `helm upgrade --reuse-values` keeps the previously saved `image.tag` and
-  `mcImage.tag`; pass `--set-string image.tag=RELEASE.2026-11-12T00-00-00Z` and
-  `--set-string mcImage.tag=RELEASE.2026-11-12T00-00-00Z` explicitly.
-- When upgrading from `20261109`, avoid editing service accounts on un-upgraded
-  pods or peer sites until every node runs `20261112`, drain active batch jobs,
-  and pause pool decommission or concurrent multi-pool writes during rolling pod
-  restarts so lock-ordering and cross-pool `null`-version Object Lock checks
-  apply uniformly.
-- When upgrading from `20261026` or earlier, drain or cancel active batch jobs
-  before upgrading; `20261026` cannot resume submitter-bound batch manifests on
-  downgrade, single-pool clusters whose erasure sets do not all share the same
-  pods/hosts require a drained stop-all upgrade rather than a rolling pod
-  restart, and `POST ?restore` returns `503` while mixed versions are serving.
-  See the [20261109 release notes](https://silo.pgsty.com/blog/release/silo-20261109/#upgrade)
-  and [server compatibility notes](https://silo.pgsty.com/compatibility/server/).
-
-## Persistence and TLS
-
-The default PersistentVolumeClaim mounts at `/export`. Use an existing claim
-with:
-
-```bash
-helm install silo oci://ghcr.io/pgsty/charts/silo --set persistence.existingClaim=PVC_NAME
-```
-
-Create a TLS Secret containing `private.key` and `public.crt`, then set:
-
-```bash
-helm upgrade --install silo oci://ghcr.io/pgsty/charts/silo \
-  --set tls.enabled=true \
-  --set tls.certSecret=silo-tls
-```
-
-Additional trusted CAs can be supplied through `trustedCertsSecret`.
-
-## Existing Secrets and post-install resources
-
-Set `existingSecret` to a Secret containing `rootUser` and `rootPassword`.
-Buckets, users, policies, service accounts, and custom commands can be created
-with the existing `buckets`, `users`, `policies`, `svcaccts`, and
-`customCommands` values. The post-install job uses `mcli` through its `mc`
-compatibility command. New custom commands should target `mysilo`; the legacy
-`myminio` target remains registered so existing values continue to work.
-
-## Configuration
-
-See [values.yaml](./values.yaml) for the complete values surface and the
-[Silo documentation](https://silo.pgsty.com/) for server operations.
-
-To uninstall the chart:
-
-```bash
-helm uninstall silo -n silo
-```
-
-PersistentVolumeClaims may remain after uninstall; inspect them before any
-manual deletion.
+----------------------------------------------
+Autogenerated from chart metadata using [helm-docs v1.14.2](https://github.com/norwoodj/helm-docs/releases/v1.14.2)
