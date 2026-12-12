@@ -1,6 +1,6 @@
 # silo
 
-![Version: 7.1.0](https://img.shields.io/badge/Version-7.1.0-informational?style=flat-square) ![AppVersion: RELEASE.2026-11-12T00-00-00Z](https://img.shields.io/badge/AppVersion-RELEASE.2026--11--12T00--00--00Z-informational?style=flat-square)
+![Version: 7.3.0](https://img.shields.io/badge/Version-7.3.0-informational?style=flat-square) ![AppVersion: RELEASE.2026-12-07T07-00-00Z](https://img.shields.io/badge/AppVersion-RELEASE.2026--12--07T07--00--00Z-informational?style=flat-square)
 
 S3-Interface Libre Object Storage
 
@@ -55,6 +55,9 @@ S3-Interface Libre Object Storage
 | customCommandJob.securityContext.runAsGroup | int | `1000` |  |
 | customCommandJob.securityContext.runAsUser | int | `1000` |  |
 | customCommands | string | `nil` |  |
+| customLivenessProbe | object | `{}` |  |
+| customReadinessProbe | object | `{}` |  |
+| customStartupProbe | object | `{}` |  |
 | deploymentUpdate.maxSurge | string | `"100%"` |  |
 | deploymentUpdate.maxUnavailable | int | `0` |  |
 | deploymentUpdate.type | string | `"RollingUpdate"` |  |
@@ -75,7 +78,7 @@ S3-Interface Libre Object Storage
 | ignoreChartChecksums | bool | `false` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.repository | string | `"pgsty/silo"` |  |
-| image.tag | string | `"RELEASE.2026-11-12T00-00-00Z"` |  |
+| image.tag | string | `"RELEASE.2026-12-07T07-00-00Z"` |  |
 | imagePullSecrets | list | `[]` |  |
 | ingress.annotations | object | `{}` |  |
 | ingress.enabled | bool | `false` |  |
@@ -84,6 +87,9 @@ S3-Interface Libre Object Storage
 | ingress.labels | object | `{}` |  |
 | ingress.path | string | `"/"` |  |
 | ingress.tls | list | `[]` |  |
+| livenessProbe.enabled | bool | `false` |  |
+| livenessProbe.failureThreshold | int | `3` |  |
+| livenessProbe.periodSeconds | int | `30` |  |
 | makeBucketJob.containerSecurityContext | object | `{}` |  |
 | makeBucketJob.exitCommand | string | `""` |  |
 | makeBucketJob.resources.requests.memory | string | `"128Mi"` |  |
@@ -110,7 +116,7 @@ S3-Interface Libre Object Storage
 | makeUserJob.securityContext.runAsUser | int | `1000` |  |
 | mcImage.pullPolicy | string | `"IfNotPresent"` |  |
 | mcImage.repository | string | `"pgsty/mc"` |  |
-| mcImage.tag | string | `"RELEASE.2026-11-12T00-00-00Z"` |  |
+| mcImage.tag | string | `"RELEASE.2026-12-07T07-00-00Z"` |  |
 | metrics.serviceMonitor.additionalLabels | object | `{}` |  |
 | metrics.serviceMonitor.annotations | object | `{}` |  |
 | metrics.serviceMonitor.enabled | bool | `false` |  |
@@ -150,8 +156,8 @@ S3-Interface Libre Object Storage
 | oidc.existingClientSecretName | string | `""` |  |
 | oidc.existingConfigMapName | string | `""` |  |
 | oidc.existingConfigUrlKey | string | `""` |  |
-| oidc.redirectUri | string | `"https://console-endpoint-url/oauth_callback"` |  |
-| oidc.redirectUrl | string | `"https://console-endpoint-url"` |  |
+| oidc.redirectUri | string | `""` |  |
+| oidc.redirectUrl | string | `""` |  |
 | oidc.scopes | string | `"openid,profile,email"` |  |
 | persistence.accessMode | string | `"ReadWriteOnce"` |  |
 | persistence.annotations | object | `{}` |  |
@@ -178,6 +184,9 @@ S3-Interface Libre Object Storage
 | postJob.securityContext.runAsUser | int | `1000` |  |
 | postJob.tolerations | list | `[]` |  |
 | priorityClassName | string | `""` |  |
+| readinessProbe.enabled | bool | `false` |  |
+| readinessProbe.failureThreshold | int | `3` |  |
+| readinessProbe.periodSeconds | int | `15` |  |
 | replicas | int | `16` |  |
 | resources.requests.memory | string | `"16Gi"` |  |
 | rootPassword | string | `""` |  |
@@ -199,6 +208,9 @@ S3-Interface Libre Object Storage
 | service.type | string | `"ClusterIP"` |  |
 | serviceAccount.create | bool | `true` |  |
 | serviceAccount.name | string | `"silo-sa"` |  |
+| startupProbe.enabled | bool | `false` |  |
+| startupProbe.failureThreshold | int | `60` |  |
+| startupProbe.periodSeconds | int | `5` |  |
 | statefulSetUpdate.updateStrategy | string | `"RollingUpdate"` |  |
 | svcaccts | list | `[]` |  |
 | tls.certSecret | string | `""` |  |
@@ -207,6 +219,7 @@ S3-Interface Libre Object Storage
 | tls.publicCrt | string | `"public.crt"` |  |
 | tolerations | list | `[]` |  |
 | topologySpreadConstraints | list | `[]` |  |
+| tplRootCredentials | bool | `false` |  |
 | trustedCertsSecret | string | `""` |  |
 | users | list | `[]` |  |
 
