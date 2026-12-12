@@ -15,7 +15,7 @@ clusterDomain: cluster.local
 ##
 image:
   repository: pgsty/silo
-  tag: RELEASE.2026-11-12T00-00-00Z
+  tag: RELEASE.2026-12-07T07-00-00Z
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
@@ -25,7 +25,7 @@ imagePullSecrets: []
 ##
 mcImage:
   repository: pgsty/mc
-  tag: RELEASE.2026-11-12T00-00-00Z
+  tag: RELEASE.2026-12-07T07-00-00Z
   pullPolicy: IfNotPresent
 
 ## Silo mode, i.e. standalone or distributed.
@@ -95,6 +95,8 @@ runtimeClassName: ""
 ##
 rootUser: ""
 rootPassword: ""
+## Evaluate rootUser and rootPassword as Helm templates when explicitly enabled.
+tplRootCredentials: false
 
 ## Use existing Secret that store following variables:
 ##
@@ -160,8 +162,8 @@ persistence:
   ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
   ##   GKE, AWS & OpenStack)
   ##
-  ## Storage class of PV to bind. By default it looks for standard storage class.
-  ## If the PV uses a different storage class, specify that here.
+  ## An unset value inherits global.storageClass for new claims. During upgrade,
+  ## existing claims retain their provisioned class.
   storageClass: ""
   volumeName: ""
   accessMode: ReadWriteOnce
@@ -298,6 +300,28 @@ podLabels: {}
 resources:
   requests:
     memory: 16Gi
+
+## Each built-in probe uses the S3 API port and follows tls.enabled.
+## All three accept initialDelaySeconds (default 0), timeoutSeconds (5),
+## successThreshold (1), periodSeconds and failureThreshold.
+startupProbe:
+  enabled: false
+  periodSeconds: 5
+  failureThreshold: 60
+livenessProbe:
+  enabled: false
+  periodSeconds: 30
+  failureThreshold: 3
+readinessProbe:
+  enabled: false
+  periodSeconds: 15
+  failureThreshold: 3
+
+## A nonempty custom probe supplies the complete Kubernetes Probe and takes
+## precedence over the corresponding built-in, including its enabled flag.
+customStartupProbe: {}
+customLivenessProbe: {}
+customReadinessProbe: {}
 
 ## Policies to create after installing Silo.
 ##
@@ -552,10 +576,10 @@ oidc:
   existingClientSecretKey: ""
   claimName: "policy"
   scopes: "openid,profile,email"
-  # Deprecated: Use redirectUrl and set this to `false` or an empty string
-  redirectUri: "https://console-endpoint-url/oauth_callback"
-  # Use in favor of `redirectUri` to set `MINIO_BROWSER_REDIRECT_URL`
-  redirectUrl: "https://console-endpoint-url"
+  # Legacy callback URL, including /oauth_callback, for existing installations.
+  redirectUri: ""
+  # Public Console base URL. An explicit environment.MINIO_BROWSER_REDIRECT_URL takes priority.
+  redirectUrl: ""
   # Can leave empty
   claimPrefix: ""
   comment: ""
@@ -568,7 +592,7 @@ networkPolicy:
   flavor: kubernetes
   # Allow external access to the Silo API.
   allowExternal: true
-  # Additional from values to add to the Ingress
+  # Additional Kubernetes NetworkPolicy peers permitted when allowExternal is false (flavor: kubernetes).
   allowFrom: []
   ## E.X.
   # - namespaceSelector:
@@ -598,7 +622,9 @@ networkPolicy:
     ##    - {key: role, operator: In, values: [silo]}
     ##
     to: []
-  # only when using flavor: cilium
+  # Cilium egress allows these entities, the same release's API, and kube-dns
+  # in kube-system. Allow a custom cluster DNS resolver in a separate Cilium
+  # policy. An empty list leaves egress unmanaged by this chart.
   egressEntities:
     - kube-apiserver
 
